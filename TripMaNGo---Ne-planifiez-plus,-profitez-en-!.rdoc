@@ -1,0 +1,193 @@
+# Projet - phasage et plan d'actions
+
+
+ Pour votre information, ces étapes sont conçues pour garantir que votre projet se déroule le mieux possible, c’est-à-dire sans imprévus de dernière minute et avec un résultat final en adéquation avec vos compétences.
+
+Voici le fichier du projet : [Vacances](https://docs.google.com/document/d/1glsCowqSxkx7t86qwSnqqERQ_P8soJOdtpRKvfq2DQ4/edit?tab=t.0).
+
+Dans ce document, vous trouverez les ressources nécessaires pour construire le modèle (si vous choisissez le ML) qui servira de base à l’architecture DE que nous mettrons en 
+[place.si - This website is for sale! - place Resources and Information.](http://place.si/)  vous n’avez pas déjà travaillé ce modèle lors d’un précédent projet Data Science, n’y passez pas trop de temps — la performance du modèle n’est pas l’objectif principal. Ce qui compte le plus, c’est votre maîtrise du DE, qui sera évaluée. Je recommande d’y consacrer 1 à 2 jours maximum pour obtenir un modèle fonctionnel (inspirez-vous de Kaggle), puis d’avancer
+
+Project Plan 
+Étape 0 / Cadrage (Notre première réunion)=>  calendar  10/12/2025
+Introduction de chaque membre de l'équipe
+
+Explication du cadre du projet (les différentes étapes)
+
+Étape 1 / Découverte et Organisation des données=>  calendar  15/12/2025
+Définir le contexte et le périmètre du projet.
+
+Prise en main des différentes sources de données. Il vous faudra explorer les APIs et les pages webs.
+
+Il s'agira de la partie la plus importante de votre projet où vous ferez le cœur du métier de Data Engineer.
+
+On vous demande d'organiser les données via différentes bases de données :
+
+Relationnelle
+
+NoSQL
+
+Il faudra penser à l'architecture des données, notamment comment relier les différentes données entre elles.
+
+Livrables :
+Tout document expliquant l'architecture choisie (Diagramme UML)
+
+Vous devez fournir un rapport expliquant les différentes sources de données accompagnées d'exemples de données collectées.
+
+Étape 2 / Consommation des données => calendar 22/12/2025
+Une fois vos données stockées, elles doivent être consommées.
+
+Il sera attendu que vous réalisiez soit :
+
+un notebook dans lequel vous ferez du Machine Learning,
+
+soit un dashboard analytique.
+
+Vous devrez créer des fonctions pour collecter, calculer et retourner les données qui seront utilisées par l’API.
+
+Machine Learning :
+
+Fichiers de requêtes pour collecter le jeu de données d’entraînement
+
+Notebook pour entraîner un modèle et sauvegarder les artefacts
+
+Script predict.py pour appliquer le modèle sur des données en entrée
+
+Dashboard :
+
+Fichiers de requêtes pour collecter les données brutes
+
+Script analytics.py pour créer des statistiques et graphiques
+
+Étape 3 / Flows => calendar 29/12/2025
+Créer une API avec FastAPI.
+
+Machine Learning :
+
+Endpoint predict/ pour demander des prédictions
+
+Dashboard :
+
+Endpoint stats/ ou charts/ pour demander les données nécessaires aux visualisations
+
+Étape 4 / Automatisation => calendar 12/01/2026
+Automatiser les différentes étapes précédentes pour que l’application soit continuellement fonctionnelle.
+
+Concevoir et mettre en place deux types de pipelines de données :
+
+Pipeline Batch :
+
+Pipeline qui traite les données par lots à intervalles programmés (quotidien, horaire…).
+
+Il doit :
+
+lire les données dans votre stockage,
+
+les traiter/transformer,
+
+les préparer pour la consommation ou l’analytics.
+
+ Utiliser Airflow / Jenkins / CRON job.
+
+(OPTIONNEL) Pipeline Streaming :
+
+Pipeline qui traite les données en temps réel ou quasi réel.
+
+Options :
+
+Mettre en place une solution type Kafka pour obtenir un comportement streaming.
+
+Mettre en place Kafka en local (via Docker)
+
+Créer un producer (connecté à l’API externe via WebSocket ou SSE pour recevoir des messages en temps réel)
+
+Instancier le broker Kafka qui gère les événements
+
+Créer un consumer pour lire les données (testable avec un simple script Python, puis utilisé par votre dashboard)
+
+Si le streaming n’est pas possible avec l’API externe, simuler un WebSocket avec votre FastAPI qui envoie par exemple une nouvelle ligne SQL toutes les X secondes.
+
+Étape 5 / Déploiement => calendar  26/01/2025
+Réaliser des tests unitaires sur votre code API
+
+Mettre en place une pipeline CI/CD pour mettre à jour efficacement l’application, avec deux fichiers :
+
+ci.yaml → Linter + Tests unitaires + Build des images Docker
+
+release.yaml (master branche) → Linter + Tests unitaires + Build Docker + Déploiement sur DockerHub
+
+Mettre tous les composants dans des conteneurs Docker :
+
+Créer un fichier docker-compose.yml
+
+Inclure : DB / API / STREAMLIT / (AIRFLOW ou KAFKA)
+
+Étape 6 / Frontend côté client => calendar 02/02/2025
+Cette interface utilisera votre API.
+
+Machine Learning :
+
+Créer une application Streamlit qui demande des prédictions dynamiquement
+
+Dashboard :
+
+Créer des pages d’analytics dynamiques avec Dash ou Streamlit
+
+Présentation finale (Soutenance) => calendar 16/02/2025
+Plan :
+
+15 minutes de présentation :
+
+Expliquer l'avancement du projet
+
+Présenter l’architecture choisie pour organiser les données
+
+5 minutes de démonstration :
+
+Montrer que l'application est fonctionnelle
+
+10 minutes de questions/réponses avec le jury
+
+→ La présentation peut être entièrement faite dans l'application Streamlit au lieu de slides
+→ Chaque membre de l’équipe doit parler pendant la soutenance
+
+ 
+
+ 
+
+------------------------------------------------------------------------------------------------------
+
+right arrow À noter : Ces étapes sont conçues pour assurer le bon déroulement de votre projet, éviter les problèmes de dernière minute et garantir un résultat final en adéquation avec vos compétences. Vous êtes responsable de votre organisation, gestion du temps et avancée dans le projet, les dates mentionnées restent optionnelles si vous n'en ressentez pas le besoin. Ou à l'inverse, des dates de meetings supplémentaires peuvent être ajoutées au programme.
+
+right arrow Communication : Ce channel slack sera notre principal moyen d'échange, vous pouvez y poser toutes les questions que vous souhaitez, à n'importe quel moment de la journée. En général je peux répondre dans les 24h. Concernant nos meetings, vous pourrez aussi poser vos questions durant ceux-ci. Ils auront lieu autour de chaque deadline mentionnée. Si vous n'êtes pas disponible pour un meeting ce n'est pas grave, vous pouvez m'adresser vos questions en amont et j'y répondrai ensuite. Chaque meeting étant enregistré, le lien de l'enregistrement sera par la suite envoyé dans ce channel pour être réécouter si besoin. Retrouvez également tous mes anciens messages Slack dans la fenêtre "Épingles" en haut de la conversation.
+
+file folder Rendu final : Il n'y a pas de rapport final à fournir, par contre une attention particulière sera portée à la qualité du README final du repo, qui devra contenir des illustrations, être bien structuré et sans fautes d’orthographe.
+
+timer clock Temps restreint: C’est un projet intensif avec un délai serré. Vous devrez rester très concentré et suivre de près le calendrier afin de vous assurer que tout soit livré à temps.
+
+------------------------------------------------------------------------------------------------------
+
+Plus Ressources Additionnelles :
+Vos sprints planning : [NOV25 BDE - PP](https://docs.google.com/spreadsheets/d/117l3faY8SQZjVa4juvcxiW6OX6H8I2cZ3cu7P2GThHo/edit?gid=0#gid=0)
+
+ 
+
+Votre Github repo : [GitHub - DataScientest-Studio/nov25_bde_itineraire_vacances](https://github.com/DataScientest-Studio/nov25_bde_itineraire_vacances) 
+
+Projets similaires sur lesquels vous pouvez vous inspirer :
+
+repo :
+
+https://github.com/DataScientest-Studio/apr25_bde_int_opa_team_aConnectez votre compte Github 
+
+[GitHub - DataScientest-Studio/AVR24CMLOPS_Bird-Image-Recognition: Projet AVR24 CMLOPS Oiseau](https://github.com/DataScientest-Studio/AVR24CMLOPS_Bird-Image-Recognition) 
+
+apps :  [DataScientest - Studio](https://studio.datascientest.com/) 
+
+Exemple d'architecture finale:
+
+Streaming pipeline (voir diagramme) : 
+
+image-20251201-194650.png
+image-20251201-194555.png
+Contenu connexe![alt](url)
