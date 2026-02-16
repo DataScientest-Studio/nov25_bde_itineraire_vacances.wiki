@@ -1,31 +1,27 @@
 # Projet - phasage et plan d'actions
 
-
- Pour votre information, ces étapes sont conçues pour garantir que votre projet se déroule le mieux possible, c’est-à-dire sans imprévus de dernière minute et avec un résultat final en adéquation avec vos compétences.
+Pour votre information, ces étapes sont conçues pour garantir que votre projet se déroule le mieux possible, c’est-à-dire sans imprévus de dernière minute et avec un résultat final en adéquation avec vos compétences.
 
 Voici le fichier du projet : [Vacances](https://docs.google.com/document/d/1glsCowqSxkx7t86qwSnqqERQ_P8soJOdtpRKvfq2DQ4/edit?tab=t.0).
 
 Dans ce document, vous trouverez les ressources nécessaires pour construire le modèle (si vous choisissez le ML) qui servira de base à l’architecture DE que nous mettrons en 
 [place.si - This website is for sale! - place Resources and Information.](http://place.si/)  vous n’avez pas déjà travaillé ce modèle lors d’un précédent projet Data Science, n’y passez pas trop de temps — la performance du modèle n’est pas l’objectif principal. Ce qui compte le plus, c’est votre maîtrise du DE, qui sera évaluée. Je recommande d’y consacrer 1 à 2 jours maximum pour obtenir un modèle fonctionnel (inspirez-vous de Kaggle), puis d’avancer
 
-Project Plan 
-Étape 0 / Cadrage (Notre première réunion)=>  calendar  10/12/2025
+## Project Plan 
+### Étape 0 / Cadrage (Notre première réunion)=>  calendar  10/12/2025
 Introduction de chaque membre de l'équipe
 
 Explication du cadre du projet (les différentes étapes)
 
-Étape 1 / Découverte et Organisation des données=>  calendar  15/12/2025
+### Étape 1 / Découverte et Organisation des données=>  calendar  15/12/2025
 Définir le contexte et le périmètre du projet.
 
 Prise en main des différentes sources de données. Il vous faudra explorer les APIs et les pages webs.
 
 Il s'agira de la partie la plus importante de votre projet où vous ferez le cœur du métier de Data Engineer.
-
 On vous demande d'organiser les données via différentes bases de données :
-
-Relationnelle
-
-NoSQL
+* Relationnelle
+* NoSQL
 
 Il faudra penser à l'architecture des données, notamment comment relier les différentes données entre elles.
 
@@ -34,7 +30,7 @@ Tout document expliquant l'architecture choisie (Diagramme UML)
 
 Vous devez fournir un rapport expliquant les différentes sources de données accompagnées d'exemples de données collectées.
 
-Étape 2 / Consommation des données => calendar 22/12/2025
+### Étape 2 / Consommation des données => calendar 22/12/2025
 Une fois vos données stockées, elles doivent être consommées.
 
 Il sera attendu que vous réalisiez soit :
@@ -107,7 +103,7 @@ Créer un consumer pour lire les données (testable avec un simple script Python
 
 Si le streaming n’est pas possible avec l’API externe, simuler un WebSocket avec votre FastAPI qui envoie par exemple une nouvelle ligne SQL toutes les X secondes.
 
-Étape 5 / Déploiement => calendar  26/01/2025
+### Étape 5 / Déploiement => calendar  26/01/2025
 Réaliser des tests unitaires sur votre code API
 
 Mettre en place une pipeline CI/CD pour mettre à jour efficacement l’application, avec deux fichiers :
