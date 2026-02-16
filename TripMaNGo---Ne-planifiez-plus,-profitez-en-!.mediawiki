@@ -9,9 +9,8 @@ Dans ce document, vous trouverez les ressources nécessaires pour construire le 
 
 ## Project Plan 
 ### Étape 0 / Cadrage (Notre première réunion)=>  calendar  10/12/2025
-Introduction de chaque membre de l'équipe
-
-Explication du cadre du projet (les différentes étapes)
+* Introduction de chaque membre de l'équipe
+* Explication du cadre du projet (les différentes étapes)
 
 ### Étape 1 / Découverte et Organisation des données=>  calendar  15/12/2025
 * Définir le contexte et le périmètre du projet.
@@ -23,76 +22,46 @@ Explication du cadre du projet (les différentes étapes)
 * Il faudra penser à l'architecture des données, notamment comment relier les différentes données entre elles.
 
 ### Livrables :
-Tout document expliquant l'architecture choisie (Diagramme UML)
-
-Vous devez fournir un rapport expliquant les différentes sources de données accompagnées d'exemples de données collectées.
+* Tout document expliquant l'architecture choisie (Diagramme UML)
+* Vous devez fournir un rapport expliquant les différentes sources de données accompagnées d'exemples de données collectées.
 
 ### Étape 2 / Consommation des données => calendar 22/12/2025
-Une fois vos données stockées, elles doivent être consommées.
+* Une fois vos données stockées, elles doivent être consommées.
+* Il sera attendu que vous réalisiez soit :
+** un notebook dans lequel vous ferez du Machine Learning,
+** soit un dashboard analytique.
+** Vous devrez créer des fonctions pour collecter, calculer et retourner les données qui seront utilisées par l’API.
+*** Machine Learning :
+**** Fichiers de requêtes pour collecter le jeu de données d’entraînement
+**** Notebook pour entraîner un modèle et sauvegarder les artefacts
+**** Script predict.py pour appliquer le modèle sur des données en entrée
+*** Dashboard :
+**** Fichiers de requêtes pour collecter les données brutes
+**** Script analytics.py pour créer des statistiques et graphiques
 
-Il sera attendu que vous réalisiez soit :
+### Étape 3 / Flows => calendar 29/12/2025
+* Créer une API avec FastAPI.
+** Machine Learning :
+*** Endpoint predict/ pour demander des prédictions
+** Dashboard :
+*** Endpoint stats/ ou charts/ pour demander les données nécessaires aux visualisations
 
-un notebook dans lequel vous ferez du Machine Learning,
-
-soit un dashboard analytique.
-
-Vous devrez créer des fonctions pour collecter, calculer et retourner les données qui seront utilisées par l’API.
-
-Machine Learning :
-
-Fichiers de requêtes pour collecter le jeu de données d’entraînement
-
-Notebook pour entraîner un modèle et sauvegarder les artefacts
-
-Script predict.py pour appliquer le modèle sur des données en entrée
-
-Dashboard :
-
-Fichiers de requêtes pour collecter les données brutes
-
-Script analytics.py pour créer des statistiques et graphiques
-
-Étape 3 / Flows => calendar 29/12/2025
-Créer une API avec FastAPI.
-
-Machine Learning :
-
-Endpoint predict/ pour demander des prédictions
-
-Dashboard :
-
-Endpoint stats/ ou charts/ pour demander les données nécessaires aux visualisations
-
-Étape 4 / Automatisation => calendar 12/01/2026
-Automatiser les différentes étapes précédentes pour que l’application soit continuellement fonctionnelle.
-
-Concevoir et mettre en place deux types de pipelines de données :
-
-Pipeline Batch :
-
-Pipeline qui traite les données par lots à intervalles programmés (quotidien, horaire…).
-
-Il doit :
-
-lire les données dans votre stockage,
-
-les traiter/transformer,
-
-les préparer pour la consommation ou l’analytics.
-
- Utiliser Airflow / Jenkins / CRON job.
-
-(OPTIONNEL) Pipeline Streaming :
-
-Pipeline qui traite les données en temps réel ou quasi réel.
-
-Options :
-
-Mettre en place une solution type Kafka pour obtenir un comportement streaming.
-
-Mettre en place Kafka en local (via Docker)
-
-Créer un producer (connecté à l’API externe via WebSocket ou SSE pour recevoir des messages en temps réel)
+### Étape 4 / Automatisation => calendar 12/01/2026
+* Automatiser les différentes étapes précédentes pour que l’application soit continuellement fonctionnelle.
+* Concevoir et mettre en place deux types de pipelines de données :
+** Pipeline Batch :
+*** Pipeline qui traite les données par lots à intervalles programmés (quotidien, horaire…).
+*** Il doit :
+**** lire les données dans votre stockage,
+**** les traiter/transformer,
+**** les préparer pour la consommation ou l’analytics.
+**** Utiliser Airflow / Jenkins / CRON job.
+** (OPTIONNEL) Pipeline Streaming :
+*** Pipeline qui traite les données en temps réel ou quasi réel.
+*** Options :
+**** Mettre en place une solution type Kafka pour obtenir un comportement streaming.
+***** Mettre en place Kafka en local (via Docker)
+***** Créer un producer (connecté à l’API externe via WebSocket ou SSE pour recevoir des messages en temps réel)
 
 Instancier le broker Kafka qui gère les événements
 
